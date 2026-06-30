@@ -2,10 +2,8 @@ package com.example.taskflow.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val FocusBluePrimary = Color(0xFF001F94)   // The main bold blue from your poster/buttons
+val FocusBackground = Color(0xFFFFFFFF)    // Clean white backgrounds
+val FocusTextDark = Color(0xFF1C1B1F)      // Dark neutral for titles
+val FocusTextHint = Color(0xFF79747E)      // Muted gray for placeholders/borders
+val FocusCardBg = Color(0xFFF7F9FF)

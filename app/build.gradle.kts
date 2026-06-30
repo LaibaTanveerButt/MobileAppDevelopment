@@ -57,4 +57,13 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    val roomVersion = "2.6.1" // Or the current stable version
+
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    // KSP is used for annotation processing in modern Android
+    annotationProcessor("androidx.room:room-compiler:$roomVersion")
+
+    implementation("androidx.navigation:navigation-compose:2.7.7")
 }

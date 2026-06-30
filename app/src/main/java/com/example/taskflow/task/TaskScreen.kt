@@ -3,65 +3,84 @@ package com.example.taskflow.ui.task
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.taskflow.ui.theme.FocusBluePrimary
+import com.example.taskflow.ui.theme.FocusTextDark
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TaskScreen(viewModel: TaskViewModel) {
-    // WHY: collectAsStateWithLifecycle converts the flow into a Compose State.
-    // WHERE: Reads the live data stream safely without memory leaks.
+fun TaskScreen(
+    userName: String, // 👈 Step 4 Modification: Accept dynamic profile user string
+    viewModel: TaskViewModel
+) {
     val taskList by viewModel.tasks.collectAsState()
-    var textFieldValue by remember { mutableStateOf("") }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("TaskFlow Tracker") }) }
+        containerColor = Color.White
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(16.dp)
+                .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
-            // Input Row
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextField(
-                    value = textFieldValue,
-                    onValueChange = { textFieldValue = it },
-                    modifier = Modifier.weight(1f),
-                    placeholder = { Text("Enter a new task...") }
+            Text(
+                text = "WELCOME BACK",
+                style = MaterialTheme.typography.labelSmall.copy(color = Color.Gray, letterSpacing = 1.sp)
+            )
+            // 👈 Step 4 Modification: Injects the safe dynamic registration string!
+            Text(
+                text = "Hi, $userName 👋",
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    color = FocusTextDark,
+                    fontWeight = FontWeight.Bold
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Button(onClick = {
-                    viewModel.addTask(textFieldValue)
-                    textFieldValue = "" // Clear the input field
-                }) {
-                    Text("Add")
-                }
+            )
+
+            // ... Rest of your existing TaskScreen layout stays exactly the same!
+
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // 2. Exact "Create Task +" Pill Button from your mockup
+            Button(
+                onClick = {
+                    // Temporary hardcoded add until we hook up the actual Create Task Screen layout
+                    viewModel.addTask("New UI Task Assignment")
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                shape = RoundedCornerShape(8.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = FocusBluePrimary)
+            ) {
+                Text(
+                    text = "Create Task  +",
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
-            // WHY: LazyColumn is like RecyclerView but built for performance.
-            // WHERE: Renders only the items currently visible on screen.
-            LazyColumn {
+            // 3. Clean Task Feed
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(), // 👈 Fixed typo here
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
                 items(taskList) { task ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(
-                            checked = task.isCompleted,
-                            onCheckedChange = { viewModel.toggleTaskCompletion(task.id) }
-                        )
-                        Text(
-                            text = task.title,
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
-                    }
+                    TaskCard(
+                        task = task,
+                        onClick = { /* Will open detail pane later */ }
+                    )
                 }
             }
         }
