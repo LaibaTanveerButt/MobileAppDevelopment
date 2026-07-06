@@ -1,6 +1,7 @@
-package com.example.taskflow.task.auth // 🧠 Ensure your package line matches your folder path!
+package com.example.taskflow.task.auth
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,6 +18,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import com.example.taskflow.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,113 +31,168 @@ fun LoginScreen(
     var password by remember { mutableStateOf("") }
     var isPasswordVisible by remember { mutableStateOf(false) }
 
-    // 🚀 Scroll Engine Initialized
     val scrollState = rememberScrollState()
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp)
-            .verticalScroll(scrollState), // Enables scrolling layout updates
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .background(DeepVelvetBackdrop)
     ) {
-        Spacer(modifier = Modifier.height(40.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(28.dp)
+                .verticalScroll(scrollState),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Spacer(modifier = Modifier.height(30.dp))
 
-        Text(text = "Welcome Back", style = MaterialTheme.typography.headlineLarge)
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "Sign in to continue", style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = "Welcome Back",
+                style = MaterialTheme.typography.displaySmall,
+                color = CrispWhiteText,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Sign in to manage your tasks flawlessly",
+                style = MaterialTheme.typography.bodyLarge,
+                color = HighVisibilityLabel
+            )
 
-        Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(36.dp))
 
-        // Email Field
-        OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
-            label = { Text("Email Address") },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-        )
+            // ✉️ Email Input Field Container
+            OutlinedTextField(
+                value = email,
+                onValueChange = { email = it },
+                label = { Text("Email Address", fontWeight = FontWeight.Medium) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                    color = CrispWhiteText,
+                    fontWeight = FontWeight.SemiBold
+                ),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = CrispWhiteText,
+                    unfocusedTextColor = CrispWhiteText,
+                    focusedContainerColor = GlassySurfaceCard,
+                    unfocusedContainerColor = GlassySurfaceCard,
+                    focusedBorderColor = RoyalIndigoPrimary,
+                    unfocusedBorderColor = SoftMutedGrayText.copy(alpha = 0.5f),
+                    focusedLabelColor = RoyalIndigoPrimary,
+                    unfocusedLabelColor = HighVisibilityLabel
+                )
+            )
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
-        // Password Field with Eye Toggle
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = { Text("Password") },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            trailingIcon = {
-                IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
-                    Text(text = if (isPasswordVisible) "🙈" else "👁️")
+            // 🔒 Password Input Field Container
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it },
+                label = { Text("Password", fontWeight = FontWeight.Medium) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                    color = CrispWhiteText,
+                    fontWeight = FontWeight.SemiBold
+                ),
+                trailingIcon = {
+                    IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
+                        Text(text = if (isPasswordVisible) "🙈" else "👁️")
+                    }
+                },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = CrispWhiteText,
+                    unfocusedTextColor = CrispWhiteText,
+                    focusedContainerColor = GlassySurfaceCard,
+                    unfocusedContainerColor = GlassySurfaceCard,
+                    focusedBorderColor = RoyalIndigoPrimary,
+                    unfocusedBorderColor = SoftMutedGrayText.copy(alpha = 0.5f),
+                    focusedLabelColor = RoyalIndigoPrimary,
+                    unfocusedLabelColor = HighVisibilityLabel
+                )
+            )
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // Main Action Button Row
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Button(
+                    onClick = onLoginSuccess,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = RoyalIndigoPrimary,
+                        contentColor = CrispWhiteText
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(54.dp)
+                ) {
+                    Text("Sign In", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                FilledIconButton(
+                    onClick = { /* Biometric Action */ },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = GlassySurfaceCard
+                    ),
+                    modifier = Modifier.size(54.dp)
+                ) {
+                    Text("🧬")
                 }
             }
-        )
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
-        // Main Login Action & Biometric Anchor Row
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Button(
-                onClick = onLoginSuccess,
-                modifier = Modifier.weight(1f)
+            // Visual Section Divider
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Sign In")
+                HorizontalDivider(modifier = Modifier.weight(1f), color = SoftMutedGrayText.copy(alpha = 0.3f))
+                Text(text = "  or  ", style = MaterialTheme.typography.bodyMedium, color = SoftMutedGrayText)
+                HorizontalDivider(modifier = Modifier.weight(1f), color = SoftMutedGrayText.copy(alpha = 0.3f))
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
-            FilledIconButton(onClick = { /* Biometric action wrapper anchor */ }) {
-                Text("🧬")
+            // Google Button Container Placement
+            GoogleSignInButton(onClick = onLoginSuccess)
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            // Navigation Text Redirections
+            TextButton(onClick = onNavigateToSignUp) {
+                Text("New here? Create Account", color = RoyalIndigoPrimary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge)
             }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            TextButton(onClick = onContinueAsGuest) {
+                Text(
+                    text = "Continue as Guest",
+                    textDecoration = TextDecoration.Underline,
+                    color = CoralOrangeSecondary,
+                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+            Spacer(modifier = Modifier.height(20.dp))
         }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Visual Divider decoration
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            HorizontalDivider(modifier = Modifier.weight(1f), color = Color.LightGray.copy(alpha = 0.4f))
-            Text(text = "  or  ", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
-            HorizontalDivider(modifier = Modifier.weight(1f), color = Color.LightGray.copy(alpha = 0.4f))
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Google Button Placement
-        GoogleSignInButton(
-            onClick = { onLoginSuccess() }
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Secondary Sign-Up Redirection Link
-        TextButton(onClick = onNavigateToSignUp) {
-            Text("New here? Create Account")
-        }
-
-        // 🧠 FIXED: Replaced standard variable weight layout pushing parameter with fixed spacing sizing anchor
-        Spacer(modifier = Modifier.height(40.dp))
-
-        // Guest Mode Bypass Link
-        TextButton(onClick = onContinueAsGuest) {
-            Text(
-                text = "Continue as Guest",
-                textDecoration = TextDecoration.Underline,
-                color = MaterialTheme.colorScheme.secondary
-            )
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
@@ -146,32 +203,19 @@ fun GoogleSignInButton(
 ) {
     OutlinedButton(
         onClick = onClick,
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = CrispWhiteText),
+        border = BorderStroke(1.5.dp, SoftMutedGrayText.copy(alpha = 0.5f)),
+        shape = RoundedCornerShape(12.dp),
         modifier = modifier
             .fillMaxWidth()
-            .height(50.dp),
-        shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = Color.White
-        ),
-        border = BorderStroke(1.dp, Color.LightGray.copy(alpha = 0.6f))
+            .height(54.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = "G ",
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF4285F4),
-                style = MaterialTheme.typography.titleMedium
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = "Continue with Google",
-                color = Color.Black,
-                fontWeight = FontWeight.Medium,
-                style = MaterialTheme.typography.bodyLarge
-            )
+            Text("G ", color = CoralOrangeSecondary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text("Continue with Google", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

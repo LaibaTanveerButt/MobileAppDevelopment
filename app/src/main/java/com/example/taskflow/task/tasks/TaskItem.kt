@@ -1,10 +1,10 @@
-package com.example.taskflow.task.tasks // 🧠 Double-check that this path matches your folder tree!
+package com.example.taskflow.task.tasks
 
-// 🚀 Core blueprint representing a full real-world task item
 data class TaskItem(
-    val id: String,
+    val id: String = System.currentTimeMillis().toString(),
     val title: String,
     val category: String,
     val priority: String,
-    val deadline: String
+    val deadline: String,
+    val status: String = "Pending"
 )
