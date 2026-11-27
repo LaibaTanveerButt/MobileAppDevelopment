@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background circle -->
+    <path
+        android:fillColor="#1A1F36"
+        android:pathData="M54,54m-54,0a54,54 0,1 1,108 0a54,54 0,1 1,-108 0"/>
+
+    <!-- Inner accent circle -->
+    <path
+        android:fillColor="#4B6EF5"
+        android:pathData="M54,54m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0"/>
+
+    <!-- Letter T white -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,34 L75,34 L75,42 L58,42 L58,74 L50,74 L50,42 L33,42 Z"/>
+
+    <!-- Small dot accent -->
+    <path
+        android:fillColor="#1A1F36"
+        android:pathData="M54,68m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0"/>
+
+</vector>

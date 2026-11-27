@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1A1F36</color>
+    <color name="primary_dark">#0F1224</color>
+    <color name="accent">#4B6EF5</color>
+    <color name="accent_dark">#3355D4</color>
+    <color name="accent_light">#EEF1FD</color>
+
+    <!-- Legacy names — keep these so existing layouts don't break -->
+    <color name="orange_primary">#4B6EF5</color>
+    <color name="orange_dark">#3355D4</color>
+    <color name="orange_light">#EEF1FD</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#0A0A0A</color>
+    <color name="background_main">#F4F6FB</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="input_background">#F9FAFB</color>
+    <color name="splash_bg">#1A1F36</color>
+
+    <color name="text_primary">#1A1F36</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+    <color name="text_hint_color">#9CA3AF</color>
+
+    <color name="gray_light">#F3F4F6</color>
+    <color name="gray_medium">#E5E7EB</color>
+    <color name="gray_dark">#6B7280</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="border">#E5E7EB</color>
+
+    <color name="green_verified">#10B981</color>
+    <color name="green_success">#10B981</color>
+    <color name="badge_active">#10B981</color>
+    <color name="badge_active_bg">#ECFDF5</color>
+    <color name="badge_pending">#F59E0B</color>
+    <color name="badge_pending_bg">#FFFBEB</color>
+
+    <color name="bottom_nav_background">#FFFFFF</color>
+    <color name="tab_selected">#4B6EF5</color>
+    <color name="tab_unselected">#9CA3AF</color>
+</resources>
