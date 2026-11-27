@@ -14,3 +14,6 @@ We do work in this sequence:
 The second one is my summer project which i did for my practice name Taskflow, which is personal time managemnt app.
 I used the same flow as we used for semester project.
 The app is not completely successfully deployed as it still have some issues in it which is breaking some of its functionality.
+
+## Tools used:
+IDE used is Android studio and the language used is Kotlin.
